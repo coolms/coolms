@@ -12,6 +12,12 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler|_wdt|assets|build)/
             security: false
+        # The API keeps no session (`stateless` in api_platform.yaml), so its firewall offers none either. With one on
+        # offer, an address that asks who is calling ends in an error 500.
+        api:
+            pattern: ^/api(/|$)
+            stateless: true
+            provider: users_in_memory
         main:
             lazy: true
             provider: users_in_memory
