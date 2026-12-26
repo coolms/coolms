@@ -29,3 +29,5 @@ provides today is listed under Unreleased.
 ### Fixed
 - The API has a firewall of its own that keeps no session. Before, an address that asks who is calling, such as
   `/api/public-options/{source}`, ended in an error 500 while the application runs in development mode.
+- `coolms:module:remove` switches a module off. Before, the command wrote down which one, and the application went on
+  loading it. `coolms:module:restore` brings it back as before.
