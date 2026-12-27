@@ -35,7 +35,7 @@ class Kernel extends BaseKernel
     /** In development the container is built anew as soon as the list of what is switched off changes. */
     protected function build(ContainerBuilder $container): void
     {
-        $container->fileExists($this->disabledBundles()->path());
+        $container->addResource(new DisabledBundlesResource($this->disabledBundles()));
     }
 
     private function disabledBundles(): DisabledBundles
