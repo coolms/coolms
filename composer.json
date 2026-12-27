@@ -27,6 +27,7 @@
         "ext-simplexml": "*",
         "php": ">=8.5",
         "symfony/console": "^8.0",
+        "symfony/dependency-injection": "^8.1.9",
         "symfony/dotenv": "^8.0",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "^8.0",
