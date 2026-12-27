@@ -25,3 +25,13 @@ provides today is listed under Unreleased.
   item, and what the skeleton reproduces), `docs/what-the-skeleton-cannot-ship.md`,
   `docs/only-works-here.md`, `docs/four-tags.md` and `docs/how-the-admin-ships.md`.
 - LICENSE (MIT, matching `composer.json`) and this changelog.
+
+### Fixed
+- The API has a firewall of its own that keeps no session. Before, an address that asks who is calling, such as
+  `/api/public-options/{source}`, ended in an error 500 while the application runs in development mode.
+- `coolms:module:remove` switches a module off. Before, the command wrote down which one, and the application went on
+  loading it. `coolms:module:restore` brings it back as before.
+- The application asks for `symfony/dependency-injection` 8.1.9 or newer. Older ones kept the list of bundles in their
+  cache when the container was built anew, so a module that was removed stayed.
+- The lock file holds the newest patch versions of Symfony 8.1 and API Platform 4.3, which close the advisories published
+  for the ones it held before. In an application made from an older copy run `composer audit` and update.

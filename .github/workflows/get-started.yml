@@ -149,6 +149,11 @@ jobs:
           [ "$api_code" = "200" ] || { echo "/api did not answer 200"; exit 1; }
           [ "$doc_code" = "200" ] || { echo "/api/docs did not answer 200"; exit 1; }
 
+          # Neither of the two asks who is calling. This one does, and nobody offers such a list: the answer is 404.
+          list_code="$(curl -s -o /tmp/list -w '%{http_code}' http://localhost:8080/api/public-options/no.such.list)"
+          echo "/api/public-options/no.such.list=$list_code"
+          [ "$list_code" = "404" ] || { echo "a list nobody offers did not answer 404"; head -c 400 /tmp/list; exit 1; }
+
           # A PHP fatal is served with a 200 by php-fpm. Read the body, not the code.
           for f in /tmp/api /tmp/docs /tmp/root; do
             if grep -qiE 'fatal error|uncaught (exception|error)' "$f"; then
